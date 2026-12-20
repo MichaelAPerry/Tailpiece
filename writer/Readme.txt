@@ -25,7 +25,15 @@ want a PDF, choose Microsoft Print to PDF there. Preview uses a US Letter page.
 Ctrl+N    New letter          Ctrl+O        Open
 Ctrl+S    Save                Ctrl+Shift+S  Save as
 Ctrl+P    Print               Ctrl+F        Find illustrations
-Esc       Return from Preview
+Ctrl+H    Find and replace     F11           Toggle focus mode
+Esc       Close search, return from Preview or leave focus mode
+
+Use Edit to undo, redo, cut, copy, paste or select all in the letter.
+Turn on Check spelling there to use the Windows spelling tools.
+Find and replace ignores case. Replace changes one selected match.
+
+For more museum artwork, see the separate importer instructions at
+https://github.com/MichaelAPerry/Tailpiece/blob/main/IMPORTERS.md
 
 Sources
 

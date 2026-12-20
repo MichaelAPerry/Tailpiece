@@ -59,6 +59,7 @@ internal partial class Desk {
         library=lib;
         using(var s=Resource("Desk.xaml"))window=(Window)XamlReader.Load(s);
         body=Get<TextBox>("Body");date=Get<TextBox>("Date"); search=Get<TextBox>("Search");
+        SetupEditing();
         occasion=Get<ComboBox>("Occasion");
         guides.Add(new[]{"Blank paper","","","",""});
         using(var reader=new StreamReader(Resource("letters.txt"))){
@@ -91,6 +92,9 @@ internal partial class Desk {
         window.Loaded+=(s,e)=>body.Focus();
         Get<ScrollViewer>("Desk").SizeChanged+=(s,e)=>{if(proof)Fit();};
         window.PreviewKeyDown+=(s,e)=>{
+            if(e.Key==Key.F11){FocusMode();e.Handled=true;return;}
+            if(e.Key==Key.Escape && Get<WrapPanel>("FindBar").IsVisible){CloseFind();e.Handled=true;return;}
+            if(e.Key==Key.Escape && !proof && !Get<ScrollViewer>("Sidebar").IsVisible){FocusMode();e.Handled=true;return;}
             if(e.Key==Key.Escape && proof){Toggle();e.Handled=true;return;}
             if((Keyboard.Modifiers & ModifierKeys.Control)==0)return;
             switch(e.Key){
@@ -98,7 +102,9 @@ internal partial class Desk {
                 case Key.O: Guard(Open); break;
                 case Key.S: Guard(()=>Save(Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))); break;
                 case Key.P: Guard(Print); break;
-                case Key.F: search.Focus();search.SelectAll();break;
+                case Key.H: OpenFind();break;
+                case Key.F: if(!Get<ScrollViewer>("Sidebar").IsVisible) FocusMode();
+                    search.Focus();search.SelectAll();break;
                 default:return;
             }
             e.Handled=true;
@@ -225,10 +231,12 @@ internal partial class Desk {
         Write(file,Current());path=file;dirty=false;Status();if(proof)Preview();return true;
     }
     void Toggle(){
+        CloseFind();
         proof=!proof;
+        Get<MenuItem>("Editing").IsEnabled=!proof;
         Get<Border>("Paper").Visibility=Visible(!proof);
         Get<StackPanel>("Proofs").Visibility=Visible(proof);
-        Get<Button>("Preview").Content=proof?"_Edit":"Pre_view";
+        Get<Button>("Preview").Content=proof?"Back":"Pre_view";
         if(proof) Preview();else{Status();body.Focus();}
         Get<ScrollViewer>("Desk").ScrollToTop();
     }

@@ -1,127 +1,32 @@
 # Tailpiece
 
-[Download for Windows](https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip) · [Release notes](https://github.com/MichaelAPerry/Tailpiece/releases/latest)
+**Write someone a letter.** Tailpiece is a portable Windows typewriter with a collection of 9,706 illustrations. Write at your own pace, find a picture that belongs with the story, and print a letter you can fold into an envelope.
 
-Write a letter on Windows, add a public-domain illustration and print it.
-The portable app works offline. Open `Tailpiece.exe` in the extracted folder.
-[How to use it](writer/Readme.txt)
+[Download Tailpiece for Windows (84 MB ZIP)](https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip) · [See the illustrations](https://michaelaperry.github.io/Tailpiece/) · [Read the 12 letter guides](https://michaelaperry.github.io/Tailpiece/guides.html)
 
-Choose blank paper or one of 12 guides. Only the date, your words and your
-chosen illustration go on the page. Preview shows the final page breaks.
-Print uses the Windows dialog, including Microsoft Print to PDF when installed.
+![Tailpiece on Windows showing a letter about a pier, a grey-capped gull below the signature and six illustration choices](docs/desk.png)
 
-## Rebuilding the portable folder
+## From blank paper to the mailbox
 
-The editor uses WPF and the Windows .NET Framework. From a Windows PowerShell
-session in the repository, run the commands below with a populated collection.
-The artwork ingestion tools run separately. An existing Artwork.tpa can also
-be copied into the output folder instead of rebuilding the collection.
+Extract the ZIP and open **Tailpiece.exe**. Everything you need travels in that folder. Copy it to a USB drive to write on another Windows computer. The app uses the Windows .NET Framework and works offline.
 
-```powershell
-.\writer\build.ps1
-python writer/pack.py writer/out/Artwork.tpa
-Copy-Item writer/Readme.txt writer/out/
-python writer/package.py writer/out Tailpiece-Portable.zip
-```
+- **Write.** Start with a blank page or choose a guide. For a reply, the guide suggests answering your friend’s questions before sharing your own news. The prompts stay off the printed page. Press **F11** to put the sidebar away.
+- **Edit.** The Edit menu has undo, redo, cut, copy, paste, select all, optional spelling checks and find and replace. The word count follows you as you type. Open an existing text file or save a draft as a .letter file.
+- **Illustrate.** A tailpiece is a small picture at the end of a chapter. Here it sits below your signature. Choose a suggestion, search the collection, or leave the space blank.
+- **Print.** Preview the page breaks and check the artwork. Your picture appears on the last sheet. Use US Letter paper in portrait orientation or select Microsoft Print to PDF.
 
-Run `Tailpiece.exe --check` from a disposable build folder with the full
-library to run Windows smoke tests. This writes sample letters, UI snapshots,
-XPS print proofs and check.log beside the executable. `python -m unittest`
-runs the offline Python tests. The release archive contains only the app,
-the illustration index and artwork, the quick guide and an empty Letters folder.
-The source repository does not include the generated artwork database.
+## Where the pictures come from
 
-The local index matches titles, artists, subject tags and related terms.
-Choosing a guide adds subject suggestions. A manual search takes precedence.
-Ranked results favor reviewed scenes and automated QC passes. Every nonblank
-conversion remains searchable. Each grayscale cell in the library represents
-one IBM shade. The app doubles the row height and renders the grid as a
-single image, so the printer does not have to align thousands of tiny glyphs.
+The portable library holds 9,613 works from the Smithsonian and 93 from The Metropolitan Museum of Art. Each public-domain image was converted to rows of characters in five shades for black-and-white printing. Some scans retain captions and borders.
 
-## Met collection tools
+Words from your letter and the guide you choose help rank the suggestions. Try a subject like *gull*, an artist like *Hiroshige*, or a museum ID. Click a thumbnail to see the picture on the page and its credit in the sidebar.
 
-Use Python 3.10 or newer and put [ascii-image-converter](https://github.com/TheZoraiz/ascii-image-converter/releases) on your PATH. Tested with v1.13.1.
+## What stays with your letter
 
-```sh
-python3 tailpiece.py mountains --limit 3
-python3 -m unittest -v
-```
+The **Letters** folder is the default place for drafts. Each .letter file keeps your text, date, guide and the museum ID of the selected work. The files are readable, unencrypted text. Keep **Artwork.tpa** beside **Tailpiece.exe** so saved letters can find their pictures.
 
-Each run checks one page of up to 25 subject matches. Use `--offset 25` for the next page.
-The limit counts new works. A page can yield fewer than requested. The importer skips
-existing IDs, missing records and works outside Drawings and Prints. It requires a
-public-domain flag, a Met image URL and a medium mentioning etching, engraving or woodcut.
+## Looking for more artwork?
 
-The [Met API](https://metmuseum.github.io/) needs no key. One run uses up to eight
-workers sharing a ceiling of 40 request starts per second across searches, metadata
-and images. Actual throughput depends on latency and conversion time.
+The [museum importers](IMPORTERS.md) are separate tools for people who want to expand the collection. They fetch eligible works, convert the images and save compressed records. The packer merges those records with a copy of your existing library. Put the resulting Artwork.tpa next to the app and reopen Tailpiece to search the new pictures.
 
-To import the twelve selected woodcuts by ID, run
-
-```sh
-python3 tailpiece.py --ids samples/woodcuts.ids --limit 12
-```
-
-JPEGs pass through memory. Each local UTF-8 `collection/<id>-ibm-480.json.gz`
-is compressed as it is written and contains metadata and 480-column IBM shading (░▒▓█). Use `--width 120` or
-`--width 240` for smaller versions and `--no-ibm` for plain ASCII.
-120-column records retain their original filenames. To view a saved work offline
-in a terminal wide enough for 480 characters, run
-
-```sh
-python3 -c 'from tailpiece import read_record; print(read_record("collection/359418-ibm-480.json")["ascii"])'
-```
-
-The reader accepts both JSON and gzip records. Existing JSON files stay in place and are skipped on repeat imports.
-
-## Smithsonian collection
-
-The Smithsonian importer uses the [Open Access bulk repository](https://registry.opendata.aws/smithsonian-open-access/).
-It reads the American Art, Freer/Sackler, Cooper Hewitt and American History
-metadata partitions. Only images individually marked CC0 qualify. Title and
-subject terms narrow the print and drawing selection. Catalog tags can describe
-a small detail, so inclusion alone says little about the finished illustration.
-
-```sh
-python3 smithsonian.py catalog
-python3 smithsonian.py images --limit 10
-```
-
-Omit the limit for the full candidate set. This can transfer tens of gigabytes.
-The limit selects the first N distinct media IDs, including previously saved
-ones. Use `--unit SAAM`, `FS`, `CHSDM`, `NMAH` or `SIA` to select a media prefix.
-Each process spaces requests at least 250 ms apart. A 403, 429 or 503 response
-creates a HALTED marker. Inspect the cause before resuming. Completed files
-survive interruptions. Requests and missing files are logged under
-`collection/smithsonian/`. Only the converted text and metadata are saved in
-`art/*.json.gz`. No calls to The Met are involved.
-
-For offline quality checks install NumPy and Pillow, then run
-
-```sh
-python3 smithsonian_qc.py
-python3 smithsonian_qc.py --sheet 0
-```
-
-The first command writes `collection/smithsonian/qc.csv`. The second creates
-`review.png` there with 40 previews, starting at the specified zero-based row.
-Review numbers can change on a new scan. Use the media ID for persistent
-references. Flags identify candidates for closer inspection. A blank flags
-column means the automatic checks passed. Always inspect a final print layout
-for stray captions, borders and unrelated panels.
-
-### Reviewed scenes
-
-`samples/smithsonian-scenes.txt` lists 72 visually selected media IDs in
-preview order. The matching CSV adds zero-based, right- and bottom-exclusive
-crop coordinates. `smithsonian.scene_art(record, bounds)` applies a CSV row to
-the corresponding archived JSON record in memory. Always check the result at
-the intended print size. The preview shades approximate ink density.
-
-The first full run recovered four missing S3 objects individually from their
-CC0 catalog image links. The bulk command logs missing objects for separate
-review. It does not automatically switch to the live museum site.
-
-## Landing page
-
-Run `python3 site_guides.py` after changing the guides. Stage all files in site/ beside Tailpiece-Portable.zip from the packaging step. The browser example renders the 480-column shading values for Smithsonian CHSDM-553BBD3874CA2-000001 from Artwork.tpa, with two vertical pixels per cell. Keep the ZIP outside source control.
+[Keyboard shortcuts and guide sources](writer/Readme.txt) · [Build the Windows app](BUILD.md) · [Release notes](https://github.com/MichaelAPerry/Tailpiece/releases/latest)

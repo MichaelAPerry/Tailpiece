@@ -7,6 +7,7 @@ page = (root/'site/index.html').read_text()
 intro = page[page.index('<style>'):page.index('</style>')]
 out = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Letter guides · Tailpiece</title>''',intro,'''
 section{display:block;max-width:720px;padding:40px 0}
 h1{font-size:48px} h2{font-size:25px;margin:0 0 8px}

@@ -1,6 +1,9 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+import json
+from writer import pack
 from zipfile import ZipFile
 from writer.package import bundle
 from writer.pack import SHADE
@@ -16,6 +19,25 @@ class WriterChecks(unittest.TestCase):
             self.assertIn(fields[5].split(",")[0], {"Crowther", "Post", "Carroll"})
             names.add(fields[0])
         self.assertEqual(len(names), 12)
+
+    def test_extend_library(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(pack, "BASE", Path(folder)):
+            base = Path(folder) / "Artwork.tpa"
+            target = Path(folder) / "Expanded.tpa"
+            def record(key, art):
+                data = dict(title="Bird", objectID=key, isPublicDomain=True, ascii=art)
+                (Path(folder) / f"{key}-ibm-480.json").write_text(json.dumps(data))
+            record(1, "█ ")
+            pack.library(base)
+            record(1, "░░")
+            record(2, "▒▒")
+            pack.library(target, base)
+            with ZipFile(target) as z:
+                self.assertEqual(z.read("0"), bytes([4,0]))
+                self.assertEqual(z.read("1"), bytes([2,2]))
+                self.assertEqual(len(z.read("index.tsv").splitlines()), 2)
+            with self.assertRaises(FileExistsError):
+                pack.library(base, base)
 
     def test_shades(self):
         self.assertEqual(" ░▒▓█".translate(SHADE).encode("ascii"), bytes(range(5)))

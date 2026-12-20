@@ -7,6 +7,6 @@ $argsList = @('/nologo','/target:winexe','/optimize+','/codepage:65001','/platfo
 foreach ($dll in $refs) { $argsList += "/r:$wpf\$dll.dll" }
 $argsList += @('/r:System.Xaml.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll',"/r:$wpf\System.Printing.dll")
 [void][IO.Directory]::CreateDirectory((Join-Path $Destination 'Letters'))
-$argsList += @("/resource:$PSScriptRoot\Desk.xaml,Desk.xaml","/resource:$PSScriptRoot\letters.txt,letters.txt","/out:$Destination\Tailpiece.exe")
+$argsList += @("/win32icon:$PSScriptRoot\Tailpiece.ico","/resource:$PSScriptRoot\Tailpiece.ico,Tailpiece.ico","/resource:$PSScriptRoot\Desk.xaml,Desk.xaml","/resource:$PSScriptRoot\letters.txt,letters.txt","/out:$Destination\Tailpiece.exe")
 & $compiler @argsList (Get-ChildItem "$PSScriptRoot\*.cs").FullName
 if ($LASTEXITCODE) { throw 'Compilation failed' }

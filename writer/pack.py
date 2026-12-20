@@ -3,7 +3,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
-import sys
+import argparse
 from zipfile import ZipFile, ZIP_DEFLATED
 
 HOME = Path(__file__).resolve().parent.parent
@@ -24,13 +24,26 @@ def plain(value):
     return " ".join(str(value or "").split())
 
 
-def library(target):
+def library(target, base=None):
+    if base and target.exists():
+        raise FileExistsError("Choose a new output file when extending a library")
     crops = {r["media"]: r for r in rows(HOME / "samples/smithsonian-scenes.csv")}
-    qc = {r["file"]: r["flags"] for r in rows(BASE / "smithsonian/qc.csv")}
+    qc_path = BASE / "smithsonian/qc.csv"
+    qc = {r["file"]: r["flags"] for r in rows(qc_path)} if qc_path.exists() else {}
     files = sorted((BASE / "smithsonian/art").glob("*.json.gz"))
     files += sorted(BASE.glob("*-ibm-480.json*"))
     index = []
-    with ZipFile(target, "w", compression=ZIP_DEFLATED, compresslevel=6) as pack:
+    seen = set()
+    with ZipFile(target, "x" if base else "w", compression=ZIP_DEFLATED, compresslevel=6) as pack:
+        if base:
+            with ZipFile(base) as original:
+                index = original.read("index.tsv").decode("utf8").splitlines()
+                for entry, line in enumerate(index):
+                    fields = line.split("\t")
+                    if len(fields) != 9 or fields[0] in seen:
+                        raise ValueError("Invalid library index")
+                    seen.add(fields[0])
+                    pack.writestr(str(entry), original.read(str(entry)))
         for path in files:
             with (gzip.open if path.suffix == ".gz" else open)(path, "rt", encoding="utf8") as file:
                 work = json.load(file)
@@ -38,7 +51,7 @@ def library(target):
                 if work["license"] != "CC0":
                     continue
                 key = work["mediaID"]
-                flags = qc[path.name]
+                flags = qc.get(path.name, "Not screened")
                 source = work["source"]
             else:
                 if work.get("isPublicDomain") is not True:
@@ -46,6 +59,8 @@ def library(target):
                 key = "MET-" + str(work["objectID"])
                 source = "The Metropolitan Museum of Art"
                 flags = "Not screened"
+            if key in seen:
+                continue
             art = work["ascii"]
             if not art.strip():
                 continue
@@ -57,6 +72,7 @@ def library(target):
             width = len(lines[0])
             assert all(len(row) == width for row in lines) and set(art) <= set(" ░▒▓█\n")
             data = "".join(lines).translate(SHADE).encode("ascii")
+            seen.add(key)
             pack.writestr(str(len(index)), data)
             fields = [key, work["title"] or "Untitled", work.get("artistDisplayName"),
                       work.get("tags"), source, work.get("objectURL"), flags,
@@ -67,4 +83,8 @@ def library(target):
 
 
 if __name__ == "__main__":
-    library(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("--base", type=Path, help="Keep existing entries and add new IDs to a new archive")
+    args = parser.parse_args()
+    library(args.target, args.base)

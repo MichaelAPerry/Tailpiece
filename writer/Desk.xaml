@@ -29,13 +29,16 @@
  <DockPanel Background="#DEE3E4">
   <Border DockPanel.Dock="Top" Background="White" Padding="18,10" BorderThickness="0,0,0,1" BorderBrush="#C5CFD1">
    <DockPanel>
-    <TextBlock Text="Tailpiece" Foreground="#124E50" FontFamily="Georgia" FontSize="25" FontWeight="Bold" Margin="4,0,30,0" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+    <TextBlock Text="Tailpiece" Foreground="#124E50" FontFamily="Georgia" FontSize="25" FontWeight="Bold" Margin="4,0,12,0" VerticalAlignment="Center" DockPanel.Dock="Left"/>
     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
      <Button Name="Help" Content="_Guide" ToolTip="A guide to correspondence"/>
      <Button Name="Preview" Content="Pre_view" Margin="6,0,12,0"/>
      <Button Name="Print" Content="_Print" ToolTip="Ctrl+P" Background="#105756" Foreground="White" Padding="22,7"/>
     </StackPanel>
     <StackPanel Orientation="Horizontal">
+     <Menu Background="White" VerticalAlignment="Center" Foreground="#164E50">
+      <MenuItem Header="_Edit" Name="Editing" Padding="10,7"/>
+     </Menu>
      <Button Name="New" Content="_New" ToolTip="Ctrl+N"/>
      <Button Name="Open" Content="_Open" ToolTip="Ctrl+O"/>
      <Button Name="Save" Content="_Save" ToolTip="Ctrl+S"/>
@@ -47,6 +50,16 @@
    <DockPanel><TextBlock Name="Words" DockPanel.Dock="Right" Foreground="White" FontSize="13"/>
    <TextBlock Name="Status" Foreground="White" TextTrimming="CharacterEllipsis" FontSize="13"/></DockPanel>
   </Border>
+  <WrapPanel Name="FindBar" Visibility="Collapsed" DockPanel.Dock="Top" Background="White">
+   <Label Target="{Binding ElementName=Needle}" Content="_Find"/>
+   <TextBox Name="Needle" Width="145" AutomationProperties.Name="Find in letter"/>
+   <Label Content="With"/>
+   <TextBox Name="Replacement" Width="145" AutomationProperties.Name="Replacement"/>
+   <Button Name="FindNext" Content="Next"/>
+   <Button Name="Substitute" Content="Replace"/>
+   <Button Name="Dismiss" Content="Close"/>
+   <TextBlock Name="FindNote" VerticalAlignment="Center"/>
+  </WrapPanel>
   <ScrollViewer Name="Sidebar" DockPanel.Dock="Right" Width="366" Background="#F7F9F9" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
    <StackPanel Margin="19,19,19,20">
     <TextBlock Text="Letter guide" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,9"/>
@@ -79,7 +92,7 @@
      <Grid>
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
       <TextBox Name="Date" FontFamily="Courier New" FontSize="16" BorderThickness="0" Padding="0" TextAlignment="Right" MaxLength="45" ToolTip="Edit or clear the date" AutomationProperties.Name="Date"/>
-      <TextBox Name="Body" Grid.Row="1" Margin="0,36,0,20" FontFamily="Courier New" FontSize="16" TextBlock.LineHeight="22" Foreground="#171F21" CaretBrush="#005E57" BorderThickness="0" Padding="0" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="390" AutomationProperties.Name="Letter text" ScrollViewer.VerticalScrollBarVisibility="Disabled"/>
+      <TextBox Name="Body" IsInactiveSelectionHighlightEnabled="True" Grid.Row="1" Margin="0,36,0,20" FontFamily="Courier New" FontSize="16" TextBlock.LineHeight="22" Foreground="#171F21" CaretBrush="#005E57" BorderThickness="0" Padding="0" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" MinHeight="390" AutomationProperties.Name="Letter text" ScrollViewer.VerticalScrollBarVisibility="Disabled"/>
       <Image Name="Chosen" Grid.Row="2" Stretch="Uniform" MaxHeight="300" Cursor="Hand" ToolTip="Preview this letter" Visibility="Collapsed"/>
      </Grid>
     </Border>
