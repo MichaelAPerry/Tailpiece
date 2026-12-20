@@ -29,7 +29,8 @@ Esc       Return from Preview
 
 Sources
 
-The writing prompts are original. Historical references for form and courtesy
+These guides adapt the structure and advice of historical letters in modern
+words. See the source notes below. The three books
 are Mary Owens Crowther, How to Write Letters (Gutenberg 22222), Emily Post,
 Etiquette (14314), and Lewis Carroll, Eight or Nine Wise Words About
 Letter-Writing (38065).
@@ -46,3 +47,18 @@ Preview the letter before printing.
 
 The artwork was prepared with TheZoraiz/ascii-image-converter. That utility
 is not bundled with or required by the letter writer.
+
+Guide sources
+
+Replying to a letter — Carroll, Section 3, How to go on with a Letter
+Reconnecting — Post, How to Begin a Letter and How to End a Letter
+Reconciliation — Carroll, Section 3, fourth and fifth rules
+Thanks for a gift — Post, Thanks for Christmas or Other Presents
+Thanks for hosting — Post, The Bread and Butter Letter
+Congratulations — Post, Congratulation on Some Especial Success
+Sympathy — Post, The Letter of Condolence
+Apology — Post, The Note of Apology, example I
+Introduction — Post, Informal Letter of Introduction
+Invitation — Crowther, Chapter V, Informal Invitations, wedding and dinner examples
+Accepting an invitation — Crowther, Chapter V, Informal Invitations, wedding acceptance
+Declining an invitation — Crowther, Chapter V, Informal Invitations, wedding regrets

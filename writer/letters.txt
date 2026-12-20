@@ -1,27 +1,12 @@
-Just because|What made you think of them today?|Tell them one small thing you wish they’d been there to see.|Leave them with a question you’d enjoy hearing them answer.|garden birds trees
-Catching up|What would you tell them first if they walked in?|Pick one change in your life. Describe an ordinary day since it happened.|Ask about something that mattered to them last time you talked.|street village home
-Reconnecting|Acknowledge the time that’s passed without making them account for it.|Bring back a moment you still remember together.|Offer a simple way to get in touch, with no pressure to reply.|bridge road river
-Replying to a letter|Read their letter again. What did you keep thinking about?|Answer their questions, especially any that need a decision.|Add news of your own and give them a thread to pick up.|boats harbor river
-Family news|Who or what has changed since they last heard from you?|Share a scene that brings one person to life. Keep private news private.|Ask about someone in their household by name.|farm home cottage
-Thanks for a gift|Name the gift and thank the person who chose it.|Where did you put it, or what happened the first time you used it?|Tell them what you appreciated about their thinking of you.|flowers rose garden
-Thanks for hosting|Thank them for having you and say when you got home.|Describe a detail of the visit that stayed with you.|Remember anyone else who helped you feel welcome.|house garden table
-Thanks for a kindness|What did they do that made things easier?|Tell them what their help allowed you to do next.|Close with thanks. There’s no need to promise repayment.|trees spring birds
-Appreciation|Name a quality you admire in them.|Recall a time you saw that quality in action.|Tell them why it matters to you now.|flowers landscape
-To a former teacher|Remind them which class you were in and when.|Describe a lesson or a remark you still remember.|Give an example of how you use it today.|school books street
-Congratulations|Name the accomplishment and share your delight.|Recall a step along the way that took real effort.|What are you looking forward to seeing them do next?|mountain sunrise sailing
-Birthday|Begin with a wish that suits this particular person.|Tell a story from a birthday or an ordinary day you shared.|Name something you hope to do together this year.|flowers birds garden
-Marriage|Address both people and share your good wishes.|Tell them what you enjoy about seeing them together.|Wish them something specific for their everyday life.|garden roses bridge
-New baby|Welcome the child by name if you know it.|Ask how the family is doing. Leave room for mixed feelings.|Offer a small practical kindness they can accept easily.|birds nest flowers
-Retirement|Mark the occasion in a way that fits how they feel about it.|Tell them about a difference they made to someone at work.|Suggest a way you could stay in touch.|boats lake fishing
-Christmas|Who are you picturing as you write?|Share one detail of Christmas at your house or a memory you have in common.|Send a wish that fits the year they’ve had.|christmas snow winter sleigh
-Holiday greetings|Name the occasion as they celebrate it.|Describe a tradition or a small pleasure of the season.|Remember anyone they may be missing this year.|winter lights sunset
-Sympathy|Acknowledge the loss. Use the person’s name.|If you have a memory of them, tell it simply. A short note is enough.|Offer help you can give. Let them know a reply can wait.|quiet trees pond
-Apology|Say what you did and how it affected them.|Take responsibility. Read the sentence again for excuses.|Say what you’ll do differently. Give them space to decide how to respond.|river morning
-Reconciliation|Tell them what you miss about being in touch.|Acknowledge your part in what happened without speaking for them.|Invite a conversation and leave the timing to them.|bridge path
-Encouragement|Name the difficult thing they’re facing.|Recall a strength you’ve seen in them without predicting the outcome.|Offer a specific way to be there for them.|mountain trees
-During an illness|Let them know what made you think of them today.|Offer a small piece of welcome news or a memory.|Keep it brief. Don’t make them responsible for sending updates.|birds flowers pond
-Invitation|What would you like them to join you for?|Give the date, time, place and anything they need to bring.|Say how and when to reply. Make it easy to decline.|garden house
-Accepting an invitation|Thank the host and say clearly that you’ll be there.|Confirm the day and who is coming.|Ask any practical question now so the host can plan.|garden table
-Declining an invitation|Thank them for including you.|Say plainly that you can’t attend. A short explanation is enough.|Wish them well and suggest another time only if you mean it.|flowers
-Introduction|Check that both people welcome the introduction.|Tell each person how you know the other and what they have in common.|Offer a way to connect, then leave the choice to them.|bridge town
-Asking a favor|Explain the situation briefly.|Ask for one specific thing and say when you need it.|Make it easy to say no and thank them for considering it.|river path
+Replying to a letter|Keep their letter open beside you. Answer their questions first.|What else in their letter would you like to respond to?|Now give them your own news.|boats harbor river|Carroll, Section 3, How to go on with a Letter
+Reconnecting|When did you last think of writing to them?|If you owe them a reply, keep the apology short. Tell them why you wanted to write.|Say goodbye as you would at their door.|bridge road river|Post, How to Begin a Letter and How to End a Letter
+Reconciliation|If they’ve made a friendly gesture, answer it even more warmly.|Let a sharp remark pass, or answer it more gently.|If your reply might sting, leave it overnight. Tomorrow, read it as if it had come to you.|bridge path|Carroll, Section 3, fourth and fifth rules
+Thanks for a gift|Name the gift. What did you like about it?|Tell them what happened when you opened it or first used it.|Thank them in the words you’d use in person.|flowers rose garden|Post, Thanks for Christmas or Other Presents
+Thanks for hosting|If you hardly know your host, draft the note as if writing to a friend.|Tell your host what you enjoyed about the visit.|Thank them for inviting you and send your regards to the others.|house garden table|Post, The Bread and Butter Letter
+Congratulations|What good news have you just heard?|Tell them how pleased you are for them.|If you’re writing to a proud parent, ask them to pass your congratulations along.|mountain sunrise sailing|Post, Congratulation on Some Especial Success
+Sympathy|What do you want them to know as you think of them today?|You might tell them what you loved about the person who died.|Leave out the details of the death. A few sincere lines are enough.|trees pond|Post, The Letter of Condolence
+Apology|Say what you’re sorry for.|Briefly explain what happened and where you went wrong.|Tell them why you regret what happened.|river morning|Post, The Note of Apology, example I
+Introduction|Give your friend’s name and say how you know them.|Where will they be visiting, and for how long?|Thank the reader for any welcome they can offer.|bridge town|Post, Informal Letter of Introduction
+Invitation|Who are you inviting, and what’s the occasion?|Give the place, day, date and time.|Tell them how much you’d like them to come.|garden house|Crowther, Chapter V, Informal Invitations, wedding and dinner examples
+Accepting an invitation|Say you’ll be glad to come.|Repeat the occasion, date and time.|For a wedding, close with good wishes for both people.|garden table|Crowther, Chapter V, Informal Invitations, wedding acceptance
+Declining an invitation|Say you’re sorry you can’t come.|Give the reason briefly.|For a wedding, send your good wishes to the couple.|flowers|Crowther, Chapter V, Informal Invitations, wedding regrets

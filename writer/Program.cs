@@ -258,7 +258,7 @@ internal partial class Desk {
           "Choose Blank paper to write freely, or choose an occasion in Letter guide. Only your date, your words and the illustration you select appear on paper. Clear the date to leave it out.\n\n"+
           "Start with the person. What made you think of them today? Give one detail only you would know. If you’re replying, reread their letter for questions you might have missed. Read your own letter once as if it had come to you.\n\n"+
           "Choose an illustration to see it on the sheet. Search by subject, title, artist or ID. Preview shows where the pages break. Use Print to choose your printer or Microsoft Print to PDF.\n\n"+
-          "The guides draw on Mary Owens Crowther’s How to Write Letters, Emily Post’s Etiquette, and Lewis Carroll’s Eight or Nine Wise Words About Letter-Writing.",
+          "The guides draw on Mary Owens Crowther’s How to Write Letters, Emily Post’s Etiquette, and Lewis Carroll’s Eight or Nine Wise Words About Letter-Writing." + (occasion.SelectedIndex>0 ? "\n\nSource for this guide — " + guides[occasion.SelectedIndex][5] : ""),
           "A guide to correspondence");
     }
 }

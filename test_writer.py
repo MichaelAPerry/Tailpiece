@@ -11,10 +11,11 @@ class WriterChecks(unittest.TestCase):
         names = set()
         for row in Path("writer/letters.txt").read_text(encoding="utf8").splitlines():
             fields = row.split("|")
-            self.assertEqual(len(fields), 5)
+            self.assertEqual(len(fields), 6)
             self.assertTrue(all(fields))
+            self.assertIn(fields[5].split(",")[0], {"Crowther", "Post", "Carroll"})
             names.add(fields[0])
-        self.assertEqual(len(names), 27)
+        self.assertEqual(len(names), 12)
 
     def test_shades(self):
         self.assertEqual(" ░▒▓█".translate(SHADE).encode("ascii"), bytes(range(5)))

@@ -6,7 +6,7 @@ Write a letter on Windows, add a public-domain illustration and print it.
 The portable app works offline. Open `Tailpiece.exe` in the extracted folder.
 [How to use it](writer/Readme.txt)
 
-Choose blank paper or one of 27 guides. Only the date, your words and your
+Choose blank paper or one of 12 guides. Only the date, your words and your
 chosen illustration go on the page. Preview shows the final page breaks.
 Print uses the Windows dialog, including Microsoft Print to PDF when installed.
 
@@ -124,4 +124,4 @@ review. It does not automatically switch to the live museum site.
 
 ## Landing page
 
-Stage site/index.html and site/gull.js beside Tailpiece-Portable.zip from the packaging step. The browser example renders the 480-column shading values for Smithsonian CHSDM-553BBD3874CA2-000001 from Artwork.tpa, with two vertical pixels per cell. Keep the ZIP outside source control.
+Run `python3 site_guides.py` after changing the guides. Stage all files in site/ beside Tailpiece-Portable.zip from the packaging step. The browser example renders the 480-column shading values for Smithsonian CHSDM-553BBD3874CA2-000001 from Artwork.tpa, with two vertical pixels per cell. Keep the ZIP outside source control.

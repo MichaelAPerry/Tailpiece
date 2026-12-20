@@ -25,9 +25,9 @@ internal partial class Desk {
             library.Find("lighthouse","","").First().Main.Contains("beacon"),"search lighthouse");
         Verify(library.Find("","The snow covered the village.", "").First().Main.Overlaps(new[]{"winter","village","snow"}),"body relevance");
         Verify(library.Find("","","christmas snow winter sleigh").First().Main.Overlaps(new[]{"christma","winter","snow","sleigh"}),"guide relevance");
-        Verify(guides.Count==28 && guides.All(g=>g.Length==5),"guides");
+        Verify(guides.Count==13 && guides.Skip(1).All(g=>g.Length==6),"guides");
         Snapshot("blank");
-        occasion.SelectedIndex=guides.FindIndex(g=>g[0]=="Christmas");
+        occasion.SelectedIndex=guides.FindIndex(g=>g[0]=="Replying to a letter");
         body.Text="Dear Michael,\r\n\r\nThe first page comes warm.\r\nA gull lifts from the black ink\r\nand the tide rolls in.\r\n\r\nMerry Christmas,\r\nCodex";
         Refresh();
         Verify(results.Count>0,"suggestions");
@@ -39,6 +39,9 @@ internal partial class Desk {
         Write(file,original);Write(file,original);
         Load(Json.Deserialize<Letter>(File.ReadAllText(file)),file);
         Verify(Json.Serialize(original)==Json.Serialize(Current()),"roundtrip");
+        var old=Current(); old.Occasion="Retirement"; Load(old,file);
+        Verify(occasion.SelectedIndex==0 && Current().Text==old.Text && Current().Date==old.Date && Current().Art==old.Art,"retired guide");
+        Load(original,file);
         Verify(library.Find("SAAM-1974.28.157_1","","").First()==selected,"search");
         Verify(library.Find("zzzzzzzzzz","","").Count==0,"empty results");
         var a1=Pages.Compose(Current(),picture);
