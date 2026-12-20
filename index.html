@@ -23,10 +23,18 @@ article{background:white;color:#161b21;padding:12% 10% 7%;transform:rotate(3deg)
 article p{margin:1.25em 0}
 time{display:block;text-align:right}
 canvas{width:78%;display:block;margin:auto}
-#start{align-items:baseline;padding:64px 0}
+#start{display:block;padding:56px 0 20px}
+#start p{max-width:74ch}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:36px 0}
+figure{margin:0;font-size:16px}
+figure canvas{width:100%;height:clamp(150px,18vw,230px);object-fit:contain}
+figcaption{margin-top:14px}
+#use{align-items:baseline;padding:40px 0}
+#use p{margin:8px 0 24px}
+@media(max-width:700px){.gallery{grid-template-columns:1fr}figure canvas{height:auto}#use{padding-top:0}}
 h2{font-size:38px;line-height:1.1;letter-spacing:-.04em;margin:0}
 h3{margin:0;font-size:20px}
-#start p{margin:6px 0 24px}
+#start p{margin:16px 0}
 footer{border-top:1px solid #bbc6d3;flex-wrap:wrap}
 @media(max-width:800px){
 section{display:block;padding:48px 0}
@@ -37,18 +45,18 @@ b{font-size:22px}
 }
 </style>
 <main>
-<header><b><svg width="33" height="25" viewBox="0 0 33 25" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h31v23H1z M1 2l15.5 13L32 2M1 24l12-12m7 0 12 12"/></svg>Tailpiece</b><a href="#start">Getting started</a></header>
+<header><b><svg width="33" height="25" viewBox="0 0 33 25" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h31v23H1z M1 2l15.5 13L32 2M1 24l12-12m7 0 12 12"/></svg>Tailpiece</b><a href="#start">How it works</a></header>
 <section>
 <div>
 <h1>Write someone<br>a letter.</h1>
-<p>Tailpiece is an offline letter writer for Windows. Put your own words on the page, choose an illustration for the space below your signature, and print it.</p>
+<p>Write a letter on Windows, choose a picture to go beneath your signature, and print it at home. Tailpiece works entirely offline.</p>
 <a class="download" href="https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip" download><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 0v13m-6-6 6 6 6-6M2 14v5h16v-5"/></svg>Download for Windows</a>
 <small>Portable ZIP · 84 MB · Includes all 9,706 illustrations</small>
 </div>
 <article aria-label="Example thank-you letter">
 <time datetime="2026-08-16">August 16, 2026</time>
 <p>Dear Ruth,</p>
-<p>Thank you for the binoculars. I took them down to the pier this morning.</p>
+<p>I took the binoculars down to the pier this morning.</p>
 <p>For years I thought the same gull sat on the last post every day. Today I watched three of them take turns.</p>
 <p>Come down on Sunday. I’ll bring the coffee.</p>
 <p>Love,<br>Sam</p>
@@ -57,25 +65,47 @@ b{font-size:22px}
 </section>
 </main>
 <section id="start">
-<div><h2>Getting started</h2><p>Extract the ZIP and open <strong>Tailpiece.exe</strong>. To take it with you, copy the whole folder to a USB drive. Keep Artwork.tpa beside the program.</p>
-<p>Tailpiece uses the Windows .NET Framework. Letters stay where you save them as plain text in .letter files.</p></div>
-<div><h3>Start with a blank page or a guide</h3>
-<p>For a thank-you note, one of the 27 guides asks what happened the first time you used the gift. The questions stay off the printed page.</p>
-<h3>Choose a tailpiece</h3>
-<p>A tailpiece is a small illustration at the end of a text. Tailpiece suggests public-domain artwork from the Smithsonian and The Met as you type. You can also search by subject or leave the space blank.</p>
-<h3>Check the page before you print</h3>
-<p>Preview shows the illustration on the last page. Choose US Letter paper in portrait orientation. You can also save a PDF with Microsoft Print to PDF.</p></div>
+<h2>What’s a tailpiece?</h2>
+<p>In a book, a tailpiece is a small illustration at the end of a chapter. Here it goes below your signature on the last page of a letter.</p>
+<p>Choose from 9,613 public-domain works from the Smithsonian and 93 from The Metropolitan Museum of Art. Each picture is made from rows of shaded characters. Five shades, from paper white to solid black, give the pictures their texture on a black-and-white printer.</p>
+<div class="gallery">
+<figure><canvas aria-label="Boats in Trouville" role="img"></canvas><figcaption>Boats in Trouville<br>Arnold William Brunner</figcaption></figure>
+<figure><canvas aria-label="Snow falling over Kambara" role="img"></canvas><figcaption>Kambara, Snow at Twilight<br>Ando Hiroshige</figcaption></figure>
+<figure><canvas aria-label="Two birds among flowers" role="img"></canvas><figcaption>Two Brown Birds on Branch with Tulip, Berries, and Insects</figcaption></figure>
+</div>
+<p>These three examples come from Cooper Hewitt, Smithsonian Design Museum.</p>
 </section>
-<footer>Tailpiece<a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128572">Grey Cap’d Gull, Plate 29 · Cooper Hewitt, Smithsonian Design Museum</a></footer>
+<section id="use">
+<div><h2>Your first letter</h2>
+<p>Extract the ZIP and open <strong>Tailpiece.exe</strong>. Keep <strong>Artwork.tpa</strong> beside it. The whole collection travels with you when you copy the folder to a USB drive.</p>
+<p>Tailpiece uses the Windows .NET Framework. Save a draft as a .letter file to keep your text, date, guide and picture choice together. You can also open a plain text file.</p></div>
+<div><h3>Write in your own words</h3>
+<p>Start with a blank sheet or choose one of <a href="guides.html">12 guides</a> for occasions such as an invitation, a condolence note or a letter to an old friend. Three prompts appear beside the paper. They stay off the printed page.</p>
+<h3>Find a picture</h3>
+<p>Tailpiece uses words in your letter and the guide you choose to suggest pictures. Browse six at a time or search by subject, artist, title or museum ID. Select a picture to see it on the page, or leave the letter plain.</p>
+<h3>Preview and print</h3>
+<p>Some scans include captions or borders. Check the picture and page breaks in Preview. Print on US Letter paper in portrait orientation, or choose Microsoft Print to PDF.</p></div>
+</section>
+<footer>TailpieceGrey Cap’d Gull, Plate 29 · Cooper Hewitt, Smithsonian Design Museum</footer>
 <script src="gull.js"></script>
 <script>
-const ctx = document.querySelector('canvas').getContext('2d');
-const ink = ctx.createImageData(480,310);
-for(let y=0;y<310;y++){
-  for(let x=0;x<480;x++){
-    ink.data[4*(480*y+x)+3]=[0,64,128,192,255][shades[480*(y>>1)+x]];
+function draw(canvas, width, cells) {
+  canvas.width = width;
+  canvas.height = cells.length / width * 2;
+  const ctx = canvas.getContext('2d');
+  const ink = ctx.createImageData(width, canvas.height);
+  const levels = [0,64,128,192,255];
+  for (let y=0; y<canvas.height; y++) {
+    for (let x=0; x<width; x++) {
+      ink.data[4*(width*y+x)+3] = levels[cells[width*(y>>1)+x]];
+    }
   }
+  ctx.putImageData(ink,0,0);
 }
-ctx.putImageData(ink,0,0);
+draw(document.querySelector('article canvas'),480,shades);
+</script>
+<script src="examples.js"></script>
+<script>
+document.querySelectorAll('figure canvas').forEach((canvas,i)=>draw(canvas,...examples[i]));
 </script>
 </html>
