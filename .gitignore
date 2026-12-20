@@ -1,0 +1,8 @@
+.tools/
+__pycache__/
+collection/
+
+writer/out/
+Tailpiece-Portable.zip
+
+/site/Tailpiece-Portable.zip
