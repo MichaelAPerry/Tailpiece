@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tailpiece — An offline letter writer for Windows</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.55 Arial,sans-serif;color:#122949}
+main{background:#153e85;color:white;overflow:hidden}
+header,section,footer{width:min(1100px,88%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:16px}
+header{border-bottom:1px solid #ffffff4d}
+b{display:flex;align-items:center;gap:12px;font:bold 26px 'Courier New',monospace;letter-spacing:-1px}
+a{color:inherit;text-underline-offset:4px}
+header a,footer{font-size:15px}
+section{display:grid;grid-template-columns:1.15fr 1fr;gap:9%;align-items:center;padding:76px 0 88px}
+h1{font-size:clamp(52px,6.3vw,88px);letter-spacing:-.059em;line-height:1.01;margin:0}
+p{max-width:44ch;margin:24px 0}
+.download{display:inline-flex;align-items:center;gap:16px;padding:15px 22px;background:#fff;color:#153e85;border-radius:4px;text-decoration:none;font-weight:bold;margin-top:10px}
+.download:hover{background:#dceaff}
+small{display:block;margin-top:12px;color:#d6e5ff}
+article{background:white;color:#161b21;padding:12% 10% 7%;transform:rotate(3deg);box-shadow:0 16px 36px #02133155;font:clamp(11px,1.15vw,15px)/1.45 'Courier New',monospace}
+article p{margin:1.25em 0}
+time{display:block;text-align:right}
+canvas{width:78%;display:block;margin:auto}
+#start{align-items:baseline;padding:64px 0}
+h2{font-size:38px;line-height:1.1;letter-spacing:-.04em;margin:0}
+h3{margin:0;font-size:20px}
+#start p{margin:6px 0 24px}
+footer{border-top:1px solid #bbc6d3;flex-wrap:wrap}
+@media(max-width:800px){
+section{display:block;padding:48px 0}
+article{max-width:440px;margin:52px auto 0;font-size:clamp(11px,3.2vw,15px);transform:rotate(2deg)}
+h2{margin-bottom:30px}
+b{font-size:22px}
+.download{font-size:16px}
+}
+</style>
+<main>
+<header><b><svg width="33" height="25" viewBox="0 0 33 25" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1h31v23H1z M1 2l15.5 13L32 2M1 24l12-12m7 0 12 12"/></svg>Tailpiece</b><a href="#start">Getting started</a></header>
+<section>
+<div>
+<h1>Write someone<br>a letter.</h1>
+<p>Tailpiece is an offline letter writer for Windows. Put your own words on the page, choose an illustration for the space below your signature, and print it.</p>
+<a class="download" href="https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip" download><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 0v13m-6-6 6 6 6-6M2 14v5h16v-5"/></svg>Download for Windows</a>
+<small>Portable ZIP · 84 MB · Includes all 9,706 illustrations</small>
+</div>
+<article aria-label="Example thank-you letter">
+<time datetime="2026-08-16">August 16, 2026</time>
+<p>Dear Ruth,</p>
+<p>Thank you for the binoculars. I took them down to the pier this morning.</p>
+<p>For years I thought the same gull sat on the last post every day. Today I watched three of them take turns.</p>
+<p>Come down on Sunday. I’ll bring the coffee.</p>
+<p>Love,<br>Sam</p>
+<canvas width="480" height="310" role="img" aria-label="A grey-capped gull standing on the shore"></canvas>
+</article>
+</section>
+</main>
+<section id="start">
+<div><h2>Getting started</h2><p>Extract the ZIP and open <strong>Tailpiece.exe</strong>. To take it with you, copy the whole folder to a USB drive. Keep Artwork.tpa beside the program.</p>
+<p>Tailpiece uses the Windows .NET Framework. Letters stay where you save them as plain text in .letter files.</p></div>
+<div><h3>Start with a blank page or a guide</h3>
+<p>For a thank-you note, one of the 27 guides asks what happened the first time you used the gift. The questions stay off the printed page.</p>
+<h3>Choose a tailpiece</h3>
+<p>A tailpiece is a small illustration at the end of a text. Tailpiece suggests public-domain artwork from the Smithsonian and The Met as you type. You can also search by subject or leave the space blank.</p>
+<h3>Check the page before you print</h3>
+<p>Preview shows the illustration on the last page. Choose US Letter paper in portrait orientation. You can also save a PDF with Microsoft Print to PDF.</p></div>
+</section>
+<footer>Tailpiece<a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128572">Grey Cap’d Gull, Plate 29 · Cooper Hewitt, Smithsonian Design Museum</a></footer>
+<script src="gull.js"></script>
+<script>
+const ctx = document.querySelector('canvas').getContext('2d');
+const ink = ctx.createImageData(480,310);
+for(let y=0;y<310;y++){
+  for(let x=0;x<480;x++){
+    ink.data[4*(480*y+x)+3]=[0,64,128,192,255][shades[480*(y>>1)+x]];
+  }
+}
+ctx.putImageData(ink,0,0);
+</script>
+</html>
