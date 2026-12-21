@@ -32,7 +32,7 @@ jobs:
           if ($size -lt 20000) {
             throw "Tailpiece.exe is too small: $size bytes"
           }
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: Tailpiece-exe
           path: writer/out/Tailpiece.exe
