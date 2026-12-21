@@ -30,3 +30,7 @@ The **Letters** folder is the default place for drafts. Each .letter file keeps 
 The [museum importers](IMPORTERS.md) are separate tools for people who want to expand the collection. They fetch eligible works, convert the images and save compressed records. The packer merges those records with a copy of your existing library. Put the resulting Artwork.tpa next to the app and reopen Tailpiece to search the new pictures.
 
 [Keyboard shortcuts and guide sources](writer/Readme.txt) · [Build the Windows app](BUILD.md) · [Release notes](https://github.com/MichaelAPerry/Tailpiece/releases/latest)
+
+## License
+
+The Tailpiece code is under the [MIT License](LICENSE). The illustrations are not covered by it: they come from public-domain and CC0 works at the Smithsonian and The Metropolitan Museum of Art.
