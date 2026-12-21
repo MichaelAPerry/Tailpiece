@@ -4,7 +4,7 @@
 
 **Write someone a letter.** Tailpiece is a portable Windows typewriter with a collection of 9,706 illustrations. Write at your own pace, find a picture that belongs with the story, and print a letter you can fold into an envelope.
 
-[Download Tailpiece for Windows (84 MB ZIP)](https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip) · [See the illustrations](https://michaelaperry.github.io/Tailpiece/) · [Read the 12 letter guides](https://michaelaperry.github.io/Tailpiece/guides.html)
+[Download Tailpiece for Windows (84 MB ZIP)](https://github.com/MichaelAPerry/Tailpiece/releases/latest/download/Tailpiece-Portable.zip) · [Write in your browser](https://michaelaperry.github.io/Tailpiece/write.html) (1,000 illustrations, works offline once saved) · [See the illustrations](https://michaelaperry.github.io/Tailpiece/) · [Read the 12 letter guides](https://michaelaperry.github.io/Tailpiece/guides.html)
 
 ![Tailpiece on Windows showing a letter about a pier, a grey-capped gull below the signature and six illustration choices](docs/desk.png)
 

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>Write a letter · Tailpiece</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#edf2fa;--ink:#122949;--field:white;--rule:#9aaec8;--accent:#153e85;color-scheme:light}
+:root.dark{--bg:#101925;--ink:#e5efff;--field:#192739;--rule:#647994;--accent:#9bc4ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Arial,sans-serif}
+header{position:sticky;top:0;z-index:1;background:#153e85;color:white}
+nav,main{width:min(1160px,94%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+h1{font:bold 25px 'Courier New',monospace;margin:0;letter-spacing:-1px}
+button,input,textarea,select,a{font:inherit;color:inherit;min-height:44px;border-radius:3px}
+button,a{min-width:44px;cursor:pointer;background:none;border:none;padding:8px;color:var(--accent);font-weight:bold}
+a{display:inline-block;overflow-wrap:anywhere;text-underline-offset:3px}
+nav button{color:white}
+button:hover{background:#789bd333}
+button:disabled{opacity:.5;cursor:default}
+#preview{background:white;color:#153e85;padding-inline:12px}
+main{padding:20px 0}
+.focus main{display:block}
+.focus aside{display:none}
+input,textarea,select{display:block;width:100%;background:var(--field);border:1px solid var(--rule);padding:9px}
+textarea{font:17px/1.5 'Courier New',monospace;resize:vertical;height:42svh;padding:16px;margin-top:12px}
+label,h2{font-weight:bold}
+label>*{margin-top:5px;font-weight:400}
+h2{font-size:21px;margin:20px 0 8px}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+#gallery button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:400;text-align:left;padding:3px}
+#gallery [aria-pressed=true]{outline:3px solid var(--accent)}
+canvas{display:block;image-rendering:pixelated}
+#gallery canvas{width:100%;height:100px;background:white;object-fit:contain;margin-bottom:5px}
+#credit{overflow-wrap:anywhere;margin-top:10px}
+#actions{width:100%;display:flex;justify-content:space-between;padding-bottom:6px}
+#pages{display:none}
+.proof main,.proof .editing,[hidden]{display:none!important}
+.proof #pages{display:block}
+.sheet{position:relative;background:white;color:black;width:816px;height:1056px;margin:16px auto;
+ white-space:pre;font:16px/22px 'Courier New',monospace;padding:86px;overflow:hidden;zoom:var(--scale,1)}
+.sheet canvas{position:absolute;bottom:86px}
+.tools{display:flex;align-items:center;gap:8px;font-size:14px}
+.tools button{padding-inline:2px}
+.tools label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.tools input{width:17px;height:17px;min-height:0;margin:0}
+@media screen and (min-width:850px){
+ nav{padding:10px 0;gap:16px}
+ #actions{width:auto;padding:0;gap:12px}
+ #theme{margin-left:auto}
+ main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px}
+ textarea{height:calc(100svh - 236px);min-height:420px;padding:32px}
+ #date{width:240px}
+}
+@page{size:letter portrait;margin:0}
+@media print{
+ :root,body{background:white;color:black;color-scheme:light}
+ body > :not(#pages){display:none!important}
+ body > #pages{display:block!important}
+ .sheet{zoom:1;margin:0;break-inside:avoid}
+ .sheet+.sheet{break-before:page}
+}
+</style>
+<header><nav>
+<h1>Tailpiece</h1><button id="theme"></button>
+<div id="actions">
+<button class="editing" id="fresh">New</button><button class="editing" id="open">Open</button>
+<button id="save">Save</button><button id="preview">Preview</button><button id="print">Print</button>
+</div>
+</nav></header>
+<main>
+<section>
+<input hidden type="file" id="file" accept=".letter,.txt">
+<div class="row"><label>Date<input id="date"></label><span id="words"></span></div>
+<textarea id="letter" aria-label="Letter" spellcheck="true"></textarea>
+<div class="tools"><label><input type="checkbox" id="spelling" checked>Check spelling</label><button id="focus">Focus</button><button id="find">Find/replace</button></div>
+<div hidden id="replaceBar"><input id="needle" aria-label="Find" placeholder="Find"><input id="replacement" aria-label="Replace with" placeholder="Replace with"><button id="nextWord">Find next</button><button id="replace">Replace</button><button id="all">Replace all</button></div>
+<div id="warning" role="alert"></div>
+</section>
+<aside>
+<label>Letter guide<select id="guide"></select></label>
+<div id="prompts"></div>
+<h2>Illustration</h2>
+<div id="credit"></div>
+<input type="search" id="search" placeholder="Subject, artist, title or museum ID" aria-label="Search illustrations">
+<div class="row"><button id="prev">Previous</button><small id="range" aria-live="polite"></small><button id="next">Next</button></div>
+<div id="gallery"></div>
+</aside>
+</main>
+<div id="pages"></div>
+<script type="application/json" id="library">@LIBRARY@</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {families,ignore,guides,pictures} = JSON.parse($('library').textContent)
+const letter=$('letter'), dateField=$('date'), guide=$('guide'), search=$('search')
+guides.unshift(['Blank paper','','','','',''])
+for(const [name] of guides) guide.add(new Option(name,name))
+function element(tag,text=''){
+  const node=document.createElement(tag)
+  node.textContent=text
+  return node
+}
+function tokens(s){
+  return new Set((s.toLowerCase().match(/[\p{L}\p{Nd}]+/gu)||[]).map(
+    w=>w.length>3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0,-1) : w))
+}
+const groups=families.map(tokens), ignored=tokens(ignore)
+function hits(set,keys){
+  let n=0
+  for(const k of set) if(keys.has(k)) n++
+  return n
+}
+function expand(keys){
+  const other=new Set()
+  for(const group of groups) if(hits(group,keys))
+    for(const word of group) if(!keys.has(word)) other.add(word)
+  return other
+}
+for(const a of pictures){
+  a.main=tokens(a.title+' '+a.tags)
+  a.keywords=new Set([...a.main,...tokens([a.artist,a.id,a.museum].join(' '))])
+}
+function find(){
+  const query=search.value.trim(), words=tokens(query||letter.value)
+  if(!query) for(const w of words) if(w.length<3||ignored.has(w)) words.delete(w)
+  const other=expand(words), topic=tokens(guides[guide.selectedIndex][4]), similar=expand(topic)
+  const results=[]
+  for(const a of pictures){
+    let score=a.rank===2?18:a.rank===1?5:0
+    const direct=hits(a.main,words)
+    if(query){
+      if(a.id.toLowerCase()===query.toLowerCase()) score+=1000
+      else if(words.size && hits(a.keywords,words)===words.size) score+=direct===words.size?80:50
+      else if(words.size===1 && hits(a.main,other)) score+=10
+      else continue
+    }else{
+      const related=hits(a.main,topic)
+      score+=37*direct+9*Math.min(3,hits(a.main,other))
+      score+=15*related+4*Math.min(3,hits(a.main,similar))
+      if(a.rank===2 && related) score+=22
+      if(a.rank===0) score=Math.min(17,score)
+    }
+    results.push({a,score})
+  }
+  return results.sort((x,y)=>y.score-x.score).map(r=>r.a)
+}
+const cache=new Map()
+async function decode(a){
+  const bytes=Uint8Array.from(atob(a.data),c=>c.charCodeAt(0))
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+  const cells=new Uint8Array(await new Response(stream).arrayBuffer())
+  const image=new ImageData(a.width,2*cells.length/a.width)
+  const pixels=new Uint32Array(image.data.buffer)
+  for(let i=0;i<cells.length;i++){
+    const pos=i+Math.floor(i/a.width)*a.width
+    pixels[pos]=pixels[pos+a.width]=0xff000000+0x010101*Math.max(0,255-64*cells[i])
+  }
+  return image
+}
+async function draw(canvas,a){
+  if(!cache.has(a)){
+    if(cache.size>=18) cache.delete(cache.keys().next().value)
+    cache.set(a,decode(a))
+  }
+  const image=await cache.get(a)
+  canvas.width=image.width
+  canvas.height=image.height
+  canvas.getContext('2d').putImageData(image,0,0)
+}
+let art=null, artId=null, results=[], offset=0
+function gallery(){
+  const n=results.length
+  $('range').textContent=n?(offset+1)+'–'+Math.min(offset+6,n)+' of '+n:'No matches'
+  $('prev').disabled=!offset
+  $('next').disabled=offset+6>=n
+  $('gallery').replaceChildren()
+  for(const a of results.slice(offset,offset+6)){
+    const button=element('button',a.title), canvas=element('canvas')
+    button.title=[a.title,a.artist,a.museum,a.id,a.flags].filter(Boolean).join('\n')
+    button.setAttribute('aria-pressed',a===art)
+    button.prepend(canvas)
+    button.onclick=()=>{choose(a.id);changed(false);gallery()}
+    $('gallery').append(button)
+    draw(canvas,a).catch(showError)
+  }
+}
+function refresh(){results=find();offset=0;gallery()}
+$('prev').onclick=()=>{offset-=6;gallery()}
+$('next').onclick=()=>{offset+=6;gallery()}
+search.oninput=refresh
+let illustration, ready, composeTimer
+function choose(id){
+  artId=id
+  art=pictures.find(a=>a.id===id)
+  // Keep the decoded canvas available for synchronous browser print events.
+  illustration=null
+  ready=Promise.resolve()
+  if(art){
+    const selected=art, canvas=element('canvas')
+    ready=draw(canvas,selected).then(()=>{
+      if(selected===art){illustration=canvas;compose()}
+    })
+    ready.catch(showError)
+  }
+  compose()
+  const credit=$('credit')
+  credit.replaceChildren()
+  if(!id) return
+  if(art){
+    credit.append(element('strong',art.title),element('div',[art.artist,art.museum].filter(Boolean).join(' · ')))
+    const link=element('a',art.id)
+    if(/^https?:\/\//i.test(art.url)){link.href=art.url;link.target='_blank';link.rel='noreferrer'}
+    credit.append(link)
+  }else credit.append('Illustration '+id+' is missing. It will stay in the file but won’t print.')
+  const remove=element('button','Remove')
+  remove.onclick=()=>{choose(null);changed(false);gallery()}
+  credit.append(remove)
+}
+const measure=element('canvas').getContext('2d')
+measure.font='16px "Courier New", monospace'
+function wrap(text){
+  const lines=[]
+  for(let s of text.replace(/[\r\n]+$/,'').replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n')){
+    while(true){
+      let n=Math.min(66,s.length)
+      while(n){
+        if(n<s.length && /[\ud800-\udbff]/.test(s[n-1])) n--
+        if(measure.measureText(s.slice(0,n)).width<=644) break
+        n--
+      }
+      if(n<s.length){
+        const space=s.lastIndexOf(' ',n)
+        if(space>0 && s.slice(0,space).trim()) n=space
+      }
+      lines.push(s.slice(0,n))
+      if(n===s.length) break
+      s=s.slice(n+(s[n]===' '?1:0))
+    }
+  }
+  return lines
+}
+function compose(){
+  clearTimeout(composeTimer)
+  const lines=wrap(letter.value), pages=$('pages')
+  pages.replaceChildren()
+  let start=0
+  while(start<lines.length){
+    const sheet=element('div')
+    sheet.className='sheet'
+    pages.append(sheet)
+    const header=!start && dateField.value.trim()?3:0
+    if(header){
+      const date=element('div',dateField.value)
+      date.style.cssText='height:66px;text-align:right'
+      sheet.append(date)
+    }
+    const remaining=lines.length-start
+    let count=Math.min(remaining,40-header)
+    if(remaining-count===1) count--
+    if(art && remaining<=40-header && remaining>9 && count+header>34) count=remaining-7
+    if(count<remaining){
+      for(let n=count-1;n>=count-5 && n>0;n--){
+        if(!lines[start+n] && remaining-n>2){count=n+1;break}
+      }
+    }
+    sheet.append(lines.slice(start,start+count).join('\n'))
+    start+=count
+    if(start===lines.length && illustration){
+      const canvas=illustration
+      sheet.append(canvas)
+      const aspect=canvas.width/canvas.height
+      const height=Math.min(884-(header+count)*22-30,432,644/aspect)
+      const width=height*aspect
+      Object.assign(canvas.style,{height:height+'px',width:width+'px',left:(816-width)/2+'px'})
+    }
+  }
+}
+function scale(){
+  $('pages').style.setProperty('--scale',Math.min(1,(document.documentElement.clientWidth-24)/816,Math.max(0.4,(innerHeight-$('actions').parentElement.offsetHeight-32)/1056)))
+}
+window.onresize=scale
+let proof=false, scroll=0, dirty=false
+function preview(on){
+  if(proof===on) return
+  if(on){scroll=scrollY;compose()}
+  proof=on
+  document.body.classList.toggle('proof',on)
+  $('preview').textContent=on?'Edit':'Preview'
+  scale()
+  window.scrollTo(0,on?0:scroll)
+}
+$('preview').onclick=()=>preview(!proof)
+$('print').onclick=async()=>{try{await ready;compose();window.print()}catch(e){showError(e)}}
+window.addEventListener('beforeprint',compose)
+function showError(e){$('warning').textContent=e.message}
+function serialize(){
+  return JSON.stringify({Date:dateField.value,Text:letter.value.replace(/\n/g,'\r\n'),Occasion:guide.value,Art:artId})
+}
+function changed(reorder=true){
+  dirty=true
+  const words=(letter.value.match(/\S+/g)||[]).length
+  $('words').textContent=words+(words===1?' word':' words')
+  try{localStorage.setItem('tailpiece.draft',serialize())}
+  catch{$('warning').textContent='Autosave unavailable. Use Save to keep your letter.'}
+  clearTimeout(composeTimer)
+  composeTimer=setTimeout(compose,120)
+  if(reorder) refresh()
+}
+function prompts(){
+  const fields=guides[guide.selectedIndex]
+  $('prompts').replaceChildren()
+  if(guide.selectedIndex) $('prompts').append(...fields.slice(1,4).map(s=>element('p',s)),element('small',fields[5]))
+}
+guide.onchange=()=>{prompts();changed()}
+letter.oninput=()=>changed(!search.value.trim())
+dateField.oninput=()=>changed(false)
+function load(doc){
+  if(typeof doc?.Text!=='string') throw Error('This file does not contain a letter.')
+  preview(false)
+  if(document.body.classList.contains('focus')) $('focus').click()
+  dateField.value=doc.Date??''
+  letter.value=doc.Text
+  guide.selectedIndex=Math.max(0,guides.findIndex(g=>g[0]===doc.Occasion))
+  search.value=''
+  prompts()
+  choose(doc.Art||null)
+  changed()
+  dirty=false
+}
+function blank(){
+  return {Date:new Date().toLocaleDateString('en-US',{dateStyle:'long'}),Text:''}
+}
+function canReplace(){return !dirty || confirm('Replace this draft without saving a copy?')}
+$('fresh').onclick=()=>{if(canReplace()) load(blank())}
+$('save').onclick=()=>{
+  const a=element('a')
+  a.href=URL.createObjectURL(new Blob([serialize()],{type:'application/json'}))
+  a.download='Tailpiece.letter'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  dirty=false
+}
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file || !canReplace()) return
+  try{
+    const text=await file.text()
+    load(/\.txt$/i.test(file.name)?{Text:text}:JSON.parse(text))
+  }catch{alert('Could not open this letter. Choose a .letter or .txt file.')}
+}
+$('spelling').onchange=e=>{letter.spellcheck=e.target.checked}
+$('focus').onclick=()=>{
+  const focused=document.body.classList.toggle('focus')
+  $('focus').textContent=focused?'Exit focus':'Focus'
+  letter.focus()
+}
+const needle=$('needle'), replacement=$('replacement')
+$('find').onclick=()=>{
+  $('replaceBar').hidden=!$('replaceBar').hidden
+  if(!$('replaceBar').hidden) needle.focus()
+}
+$('nextWord').onclick=()=>{
+  if(!needle.value) return
+  let i=letter.value.indexOf(needle.value,letter.selectionEnd)
+  if(i<0) i=letter.value.indexOf(needle.value)
+  if(i<0) return alert('No matches.')
+  letter.focus()
+  letter.setSelectionRange(i,i+needle.value.length)
+}
+$('replace').onclick=()=>{
+  if(needle.value && letter.value.slice(letter.selectionStart,letter.selectionEnd)===needle.value){
+    letter.setRangeText(replacement.value,letter.selectionStart,letter.selectionEnd,'end')
+    changed()
+  }
+  $('nextWord').click()
+}
+$('all').onclick=()=>{
+  if(needle.value){letter.value=letter.value.split(needle.value).join(replacement.value);changed()}
+}
+const systemTheme=matchMedia('(prefers-color-scheme: dark)')
+let choice, draft
+try{choice=localStorage.getItem('tailpiece.theme');draft=JSON.parse(localStorage.getItem('tailpiece.draft'))}catch{}
+function theme(){
+  const dark=choice?choice==='dark':systemTheme.matches
+  document.documentElement.classList.toggle('dark',dark)
+  $('theme').textContent=dark?'Light mode':'Dark mode'
+}
+systemTheme.onchange=theme
+$('theme').onclick=()=>{
+  choice=document.documentElement.classList.contains('dark')?'light':'dark'
+  theme()
+  try{localStorage.setItem('tailpiece.theme',choice)}catch{}
+}
+document.onkeydown=e=>{
+  if(e.key==='F11'){e.preventDefault();if(!proof) $('focus').click();return}
+  if(e.key==='Escape'){preview(false);$('replaceBar').hidden=true}
+  if(!e.ctrlKey && !e.metaKey) return
+  const key=e.key.toLowerCase()
+  const target={s:'save',o:'open',p:'print',h:'find',f:'search'}[key]
+  if(!target) return
+  e.preventDefault()
+  if(key==='f'||key==='h') preview(false)
+  if(key==='f'){if(document.body.classList.contains('focus')) $('focus').click();search.focus();search.select()}
+  else $(target).click()
+}
+theme()
+load(draft||blank())
+dirty=!!draft?.Text
+</script>
+</html>

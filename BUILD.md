@@ -30,3 +30,11 @@ single image, so the printer does not have to align thousands of tiny glyphs.
 ## Landing page
 
 Run `python3 site_guides.py` after changing the guides. Stage all files in site/ beside Tailpiece-Portable.zip from the packaging step. The browser example renders the 480-column shading values for Smithsonian CHSDM-553BBD3874CA2-000001 from Artwork.tpa, with two vertical pixels per cell. Keep the ZIP outside source control.
+
+## Browser version
+
+Run `python3 site/build_web.py Artwork.tpa` from the repository root. Use
+`--count 100` for a smaller library (default 1,000). The generated
+`site/write.html` opens offline in a browser with raw DEFLATE support.
+Publish it alongside index.html on gh-pages. Letters with pictures outside
+the subset retain their IDs, but need the Windows library to print with art.
