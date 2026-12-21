@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python -m unittest -v
+      - name: Build Windows app
+        shell: powershell
+        run: .\writer\build.ps1
+      - name: Verify build output
+        shell: powershell
+        run: |
+          $path = 'writer\out\Tailpiece.exe'
+          if (-not (Test-Path $path)) {
+            throw "Missing build output: $path"
+          }
+          $size = (Get-Item $path).Length
+          Write-Host "Tailpiece.exe size: $size bytes"
+          if ($size -lt 20000) {
+            throw "Tailpiece.exe is too small: $size bytes"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tailpiece-exe
+          path: writer/out/Tailpiece.exe
